@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<title>Blog Simples Funcional</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; max-width: 800px; }
+  header { text-align: center; margin-bottom: 2em; }
+  nav a { margin: 0 10px; text-decoration: none; color: #007BFF; }
+  nav a:hover { text-decoration: underline; }
+  article { border-top: 1px solid #ccc; padding-top: 1em; }
+  h1,h2 { color: #333; }
+  footer { margin-top: 3em; text-align:center; font-size: 0.9em; color: #666; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Meu Blog Funcional</h1>
+  <nav id="post-links"></nav>
+</header>
+
+<main id="content">
+  <h2>Bem-vindo ao blog!</h2>
+  <p>Use o menu acima para navegar entre as postagens.</p>
+</main>
+
+<footer>
+  Blog criado com código simples para aprendizado e uso básico.
+</footer>
+
+<script>
+// Array com as postagens do blog, cada objeto tem slug (url amigável), título e conteúdo HTML
+const posts = [
+  {
+    slug: 'primeira-postagem',
+    title: 'Minha Primeira Postagem',
+    content: '<p>Este é o conteúdo da minha primeira postagem. Você pode colocar texto, imagens, links, etc.</p>'
+  },
+  {
+    slug: 'segunda-postagem',
+    title: 'Segunda Postagem Legal',
+    content: '<p>Aqui está outra postagem com mais conteúdo. Sinta-se livre para expandir.</p>'
+  },
+  {
+    slug: 'java-script-basico',
+    title: 'Dicas de JavaScript Básico',
+    content: '<p>Vamos aprender um pouco mais sobre JavaScript e como ele pode ajudar no desenvolvimento web.</p>'
+  }
+];
+
+// Função para carregar a lista de links das postagens no menu de navegação
+function loadPostLinks() {
+  const nav = document.getElementById('post-links');
+  nav.innerHTML = '';
+  posts.forEach(post => {
+    const a = document.createElement('a');
+    a.href = `#${post.slug}`;
+    a.textContent = post.title;
+    nav.appendChild(a);
+  });
+}
+
+// Função para carregar a postagem no conteúdo principal baseado na URL (#slug)
+function loadPostFromURL() {
+  const hash = window.location.hash.substring(1);
+  const post = posts.find(p => p.slug === hash);
+  const content = document.getElementById('content');
+
+  if (post) {
+    content.innerHTML = `<article>
+      <h2>${post.title}</h2>
+      <div>${post.content}</div>
+    </article>`;
+  } else {
+    content.innerHTML = `<h2>Bem-vindo ao blog!</h2>
+    <p>Use o menu acima para navegar entre as postagens.</p>`;
+  }
+}
+
+// Detecta quando o hash na URL muda para carregar a postagem correta
+window.addEventListener('hashchange', loadPostFromURL);
+
+// Inicializa o blog
+loadPostLinks();
+loadPostFromURL();
+</script>
+
+</body>
+</html>
